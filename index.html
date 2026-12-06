@@ -366,8 +366,8 @@ section{scroll-margin-top:56px}
     <button>신랑측 계좌번호</button>
     <div class="body">
       <div class="ai"><div><div class="who">신랑 홍수빈</div><div class="no">토스뱅크 1000-0682-0815</div></div><button class="btn sm" data-copy="토스뱅크 1000-0682-0815">복사</button></div>
-      <div class="ai"><div><div class="who">신랑 아버지 홍삼수</div><div class="no">기업은행 120-098795-02-014</div></div><button class="btn sm" data-copy="기업은행 120-098795-02-014">복사</button></div>
-      <div class="ai"><div><div class="who">신랑 어머니 백재예</div><div class="no">농협은행 966-12-246004</div></div><button class="btn sm" data-copy="농협은행 966-12-246004">복사</button></div>
+      <div class="ai"><div><div class="who">신랑 아버지 홍삼수</div><div class="no na">계좌 추후 기재</div></div></div>
+      <div class="ai"><div><div class="who">신랑 어머니 백재예</div><div class="no">농협 966-12-246004</div></div><button class="btn sm" data-copy="농협 966-12-246004">복사</button></div>
     </div>
   </div>
   <div class="acc" id="accBride">
@@ -437,7 +437,7 @@ section{scroll-margin-top:56px}
 <footer>
   <div class="cp" id="cp">홍수빈 &amp; 고수빈</div><br>
   2027. 04. 03 SAT 12:40<br>
-  <span id="credit">BGM : Wedding Waltz · made SOOBIN </span>
+  <span id="credit">BGM : Wedding Waltz · made with Suno</span>
 </footer>
 </div>
 
@@ -559,10 +559,16 @@ tick();setInterval(tick,1000);
 /* 캘린더 저장 */
 (function(){
   const s='20270403T034000Z', e='20270403T050000Z'; // 12:40~14:00 KST
-  $('#btnGcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(WEDDING.title)+'&dates='+s+'/'+e+'&location='+encodeURIComponent(WEDDING.place+' '+WEDDING.addr);
+  const ua=navigator.userAgent, isAndroid=/Android/i.test(ua), isKakao=/KAKAOTALK/i.test(ua);
+  const gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(WEDDING.title)+'&dates='+s+'/'+e+'&location='+encodeURIComponent(WEDDING.place+' '+WEDDING.addr);
+  // 안드로이드 카카오톡 안에서는 외부 브라우저(크롬)로 열어야 캘린더 앱이 연결됨
+  $('#btnGcal').href=(isAndroid&&isKakao)?'kakaotalk://web/openExternal?url='+encodeURIComponent(gcal):gcal;
+  // 안드로이드는 .ics 파일 적용이 잘 안 되므로 구글 캘린더 버튼만 보여줌
+  if(isAndroid){$('#btnIcs').style.display='none';$('#btnGcal').textContent='캘린더에 저장';}
   $('#btnIcs').onclick=()=>{
-    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//wedding//KR','BEGIN:VEVENT','UID:wedding-20270403@invite','DTSTAMP:20260101T000000Z','DTSTART:'+s,'DTEND:'+e,'SUMMARY:'+WEDDING.title,'LOCATION:'+WEDDING.place+' '+WEDDING.addr,'END:VEVENT','END:VCALENDAR'].join('\r\n');
-    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));a.download='wedding.ics';document.body.appendChild(a);a.click();a.remove();
+    const esc=t=>String(t).replace(/\\/g,'\\\\').replace(/,/g,'\\,').replace(/;/g,'\\;');
+    const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//wedding//KR','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:wedding-20270403@invite','DTSTAMP:20260101T000000Z','DTSTART:'+s,'DTEND:'+e,'SUMMARY:'+esc(WEDDING.title),'LOCATION:'+esc(WEDDING.place+' '+WEDDING.addr),'STATUS:CONFIRMED','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));a.download='wedding.ics';document.body.appendChild(a);a.click();a.remove();
   };
   $('#btnNaver').href='https://map.naver.com/p/search/'+encodeURIComponent('빌라드지디 안산');
   $('#btnAddr').onclick=()=>copyText(WEDDING.addr);
