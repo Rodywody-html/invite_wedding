@@ -928,7 +928,7 @@ loadPhotos();loadGB();
 
 /* 토스 송금 버튼 */
 (function(){
-  const BANK={'토스뱅크':'토스뱅크','농협':'NH농협은행','국민은행':'KB국민은행','우리은행':'우리은행','기업은행':'IBK기업은행' };
+  const BANK={'토스뱅크':'토스뱅크','농협은행':'NH농협은행','국민은행':'KB국민은행','우리은행':'우리은행','기업은행':'IBK기업은행' };
   $$('.ai [data-copy]').forEach(b=>{
     const m=b.dataset.copy.match(/^(\S+)\s+(.+)$/); if(!m||!BANK[m[1]])return;
     const t=el('button','btn sm','토스');
