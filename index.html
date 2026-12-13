@@ -117,6 +117,8 @@ h2{font-family:var(--en);font-weight:500;font-size:28px;letter-spacing:.06em;mar
 .tabs button.on{color:var(--ink);border-bottom-color:var(--ink);font-weight:600}
 .mapimg{display:block;margin:22px -28px 0;position:relative;background:#ece5d2;text-decoration:none;-webkit-touch-callout:none}
 .mapimg svg{display:block;width:100%;height:auto}
+.mapimg:not([data-t="car"]) .pk{display:none}
+.mapimg[data-t="car"] .wk{display:none}
 .chip{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(28,28,28,.88);color:#fff;font-size:12px;padding:7px 14px;border-radius:16px;white-space:nowrap;letter-spacing:.02em}
 .pin{background:var(--ink);color:#fff;font-size:11px;padding:4px 8px;border-radius:12px;white-space:nowrap;transform:translate(-50%,-100%);box-shadow:0 2px 6px rgba(0,0,0,.3);font-family:var(--serif)}
 .pin.v{background:#a8332a}
@@ -323,6 +325,7 @@ section{scroll-margin-top:56px}
     <a class="btn sm" id="btnGcal" target="_blank" rel="noopener">구글 캘린더에 저장</a>
     <button class="btn sm" id="btnIcs">아이폰/기타 캘린더(.ics)</button>
   </div>
+  <p style="margin-top:34px;font-size:13px;line-height:1.9">화환은 정중히 사양하오니<br>축하해 주시는 마음만<br>감사히 받겠습니다.</p>
 </section>
 
 <!-- 갤러리 -->
@@ -342,33 +345,45 @@ section{scroll-margin-top:56px}
   <h2>오시는 길</h2>
   <p class="sub">빌라드지디 안산 · 7층 그레이스켈리홀</p>
   <div class="tabs" id="mapTabs">
-    <button class="on" data-t="subway">지하철</button>
+    <button class="on" data-t="car">자가용</button>
+    <button data-t="subway">지하철</button>
     <button data-t="bus">버스</button>
-    <button data-t="car">자가용</button>
   </div>
-  <a class="mapimg" id="map" href="https://map.naver.com/p/search/%EB%B9%8C%EB%9D%BC%EB%93%9C%EC%A7%80%EB%94%94%20%EC%95%88%EC%82%B0" target="_blank" rel="noopener" aria-label="네이버 지도에서 보기"><svg viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="빌라드지디 안산 약도: 고잔역에서 도보 약 200m"><defs><style>.lb{font-family:'Noto Serif KR','AppleMyungjo','Apple SD Gothic Neo',serif;paint-order:stroke;stroke:#f6f1e7;stroke-width:3.5;stroke-linejoin:round;text-anchor:middle}</style></defs><rect width="600" height="600" fill="#ece5d2"/><path d="M0,225 L600,231" stroke="#f8f4e8" stroke-width="5" fill="none"/><path d="M0,300 L600,306" stroke="#f8f4e8" stroke-width="5" fill="none"/><path d="M0,345 L600,351" stroke="#f8f4e8" stroke-width="5" fill="none"/><path d="M0,450 L600,456" stroke="#f8f4e8" stroke-width="5" fill="none"/><path d="M0,485 L600,491" stroke="#f8f4e8" stroke-width="5" fill="none"/><path d="M0,520 L600,526" stroke="#f8f4e8" stroke-width="5" fill="none"/><path d="M70,205 L76,600" stroke="#f8f4e8" stroke-width="5" fill="none"/><path d="M185,205 L191,600" stroke="#f8f4e8" stroke-width="5" fill="none"/><path d="M290,205 L296,600" stroke="#f8f4e8" stroke-width="5" fill="none"/><path d="M380,205 L386,600" stroke="#f8f4e8" stroke-width="5" fill="none"/><path d="M445,205 L451,600" stroke="#f8f4e8" stroke-width="5" fill="none"/><path d="M520,205 L526,600" stroke="#f8f4e8" stroke-width="5" fill="none"/><path d="M70,0 L74,160" stroke="#f8f4e8" stroke-width="5" fill="none"/><path d="M185,0 L189,160" stroke="#f8f4e8" stroke-width="5" fill="none"/><path d="M290,0 L294,160" stroke="#f8f4e8" stroke-width="5" fill="none"/><path d="M380,0 L384,160" stroke="#f8f4e8" stroke-width="5" fill="none"/><path d="M445,0 L449,160" stroke="#f8f4e8" stroke-width="5" fill="none"/><path d="M0,45 L600,49" stroke="#f8f4e8" stroke-width="5" fill="none"/><path d="M0,95 L600,99" stroke="#f8f4e8" stroke-width="5" fill="none"/><ellipse cx="58" cy="108" rx="56" ry="50" fill="#dfe3cf"/><circle cx="58" cy="108" r="26" fill="#e9ecda" stroke="#c9cfb5" stroke-width="2"/><path d="M400,192 C355,230 335,300 318,420 C300,500 270,540 232,590" stroke="#dfe3cf" stroke-width="18" stroke-linecap="round" fill="none"/><path d="M400,192 C355,230 335,300 318,420 C300,500 270,540 232,590" stroke="#b9b49f" stroke-width="1.6" stroke-dasharray="5 5" fill="none"/><path d="M0,548 C120,562 260,550 380,568 C460,580 560,562 600,554 L600,600 L0,600 Z" fill="#dfe3cf"/><path d="M108,215 C104,320 112,430 100,552" stroke="#d3dbd8" stroke-width="11" stroke-linecap="round" fill="none"/><path d="M0,548 C120,562 260,550 380,568 C460,580 560,562 600,554" stroke="#d3dbd8" stroke-width="9" fill="none"/><path d="M0,155 L600,185" stroke="#cfc6b0" stroke-width="28" fill="none"/><path d="M0,155 L600,185" stroke="#fbf8f1" stroke-width="25" fill="none"/><path d="M0,165 L600,202" stroke="#1c1c1c" stroke-width="5" fill="none"/><path d="M0,165 L600,202" stroke="#f6f1e7" stroke-width="1.6" stroke-dasharray="7 7" fill="none"/><path d="M158,184 Q238,188 272,219" stroke="#a8332a" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round" fill="none"/><circle cx="150" cy="174" r="8.5" fill="#fff" stroke="#1c1c1c" stroke-width="3.5"/><circle cx="528" cy="198" r="8.5" fill="#fff" stroke="#1c1c1c" stroke-width="3.5"/><rect x="243" y="84" width="14" height="14" rx="2" fill="#b94a48"/><path d="M250,87 v8 M246,91 h8" stroke="#fff" stroke-width="2.4"/><circle cx="278" cy="231" r="13" fill="#a8332a" stroke="#fff" stroke-width="3"/><text x="278" y="236" font-size="14" fill="#fff" text-anchor="middle" font-family="sans-serif">♥</text><text class="lb" x="150" y="143" font-size="17" fill="#1c1c1c" font-weight="600" >고잔역 4호선</text><text class="lb" x="528" y="227" font-size="16" fill="#1c1c1c" font-weight="600" >중앙역</text><text class="lb" x="250" y="118" font-size="15" fill="#a24441" font-weight="400" >고려대 안산병원</text><text class="lb" x="58" y="52" font-size="14" fill="#6d7458" font-weight="400" >안산 와스타디움</text><text class="lb" x="353" y="38" font-size="14" fill="#6a655a" font-weight="400" >안산시청</text><text class="lb" x="358" y="298" font-size="14" fill="#8a6d2f" font-weight="400" >NC백화점</text><text class="lb" x="185" y="372" font-size="14" fill="#8a8578" font-weight="400" >푸르지오 5차</text><text class="lb" x="468" y="300" font-size="14" fill="#8a8578" font-weight="400" >푸르지오 3차</text><text class="lb" x="365" y="420" font-size="17" fill="#a39e90" font-weight="400" letter-spacing="6">호수동</text><text class="lb" x="167" y="535" font-size="13" fill="#8a8578" font-weight="400" >안산중앙도서관</text><text class="lb" x="278" y="267" font-size="20" fill="#1c1c1c" font-weight="700" >빌라드지디 안산</text><text class="lb" x="278" y="286" font-size="13" fill="#5d584f" font-weight="400" >7층 그레이스켈리홀</text><text class="lb" x="196" y="230" font-size="13" fill="#a8332a" font-weight="600" transform="rotate(14 196 230)">도보 약 200m</text><circle cx="560" cy="44" r="16" fill="#fbf8f1" stroke="#1c1c1c" stroke-width="1.5"/><path d="M560,30 l5,14 h-10z" fill="#1c1c1c"/><text x="560" y="63" font-size="11" text-anchor="middle" fill="#1c1c1c" font-family="serif">N</text><path d="M480,586 h64 M480,581 v10 M544,581 v10" stroke="#1c1c1c" stroke-width="1.6" fill="none"/><text class="lb" x="512" y="578" font-size="12" fill="#1c1c1c" font-weight="400" >200m</text></svg><span class="chip">탭하면 네이버 지도로 이동 ↗</span></a>
+  <div class="how on" id="how-car" style="margin-top:22px">
+    <h4>🚗 자가용 이용 시</h4>
+    가까운 IC : 서안산IC, 안산IC
+    <div style="margin-top:12px">
+      <b style="color:var(--ink);font-weight:600">· 화랑 주차타워 · 월드 주차타워</b><span style="color:#2a5d8f;font-weight:600"> 2시간 무료</span><br>
+      월드 : 경기 안산시 단원구 광덕3로 135-18<br>
+      화랑 : 경기 안산시 단원구 광덕서로 106
+    </div>
+    <div style="margin-top:12px">
+      <b style="color:var(--ink);font-weight:600">· 고잔역 공영주차장</b><span style="color:#8a8578;font-weight:600"> 유료</span>
+    </div>
+  </div>
+  <div class="how" id="how-subway" style="margin-top:22px">
+    <h4>🚇 지하철 이용 시</h4>
+    4호선 고잔역(고대안산병원) 2번 출구에서<br>왼쪽 대로변 따라 200미터 전방에 위치
+  </div>
+  <div class="how" id="how-bus" style="margin-top:22px">
+    <h4>🚌 버스 이용 시</h4>
+    98번, 99-1번, 525번<br>고잔역뒤 정류장 하차
+  </div>
+  <a class="mapimg" id="map" data-t="car" href="https://map.naver.com/p/search/%EB%B9%8C%EB%9D%BC%EB%93%9C%EC%A7%80%EB%94%94%20%EC%95%88%EC%82%B0" target="_blank" rel="noopener" aria-label="네이버 지도에서 보기"><svg viewBox="40 120 800 640" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="빌라드지디 안산 약도: 고잔역에서 도보 약 200m, 화랑·월드 주차타워 위치"><defs><style>.lb{font-family:'Noto Serif KR','AppleMyungjo','Apple SD Gothic Neo',serif;paint-order:stroke;stroke:#e7dfca;stroke-width:4;stroke-linejoin:round;text-anchor:middle}</style></defs><rect x="40" y="120" width="800" height="640" fill="#f8f4e8"/><rect x="323" y="120" width="307" height="95" rx="10" fill="#e7dfca"/><rect x="40" y="120" width="263" height="95" rx="10" fill="#e7dfca"/><rect x="40" y="245" width="263" height="140" rx="10" fill="#e7dfca"/><rect x="323" y="245" width="307" height="140" rx="10" fill="#e7dfca"/><rect x="40" y="413" width="263" height="255" rx="10" fill="#e7dfca"/><rect x="323" y="413" width="119" height="255" rx="10" fill="#e7dfca"/><rect x="462" y="413" width="156" height="77" rx="10" fill="#e7dfca"/><rect x="462" y="500" width="156" height="168" rx="10" fill="#e7dfca"/><rect x="700" y="413" width="152" height="75" rx="10" fill="#e7dfca"/><rect x="700" y="500" width="152" height="168" rx="10" fill="#e7dfca"/><rect x="700" y="245" width="140" height="140" rx="10" fill="#e7dfca"/><rect x="700" y="120" width="140" height="95" rx="10" fill="#e7dfca"/><rect x="637" y="120" width="45" height="548" fill="#dfe3cf"/><path d="M40,277 L840,277" stroke="#1c1c1c" stroke-width="9" fill="none"/><path d="M40,277 L840,277" stroke="#f6f1e7" stroke-width="3" stroke-dasharray="14 14" fill="none"/><circle cx="155" cy="277" r="42" fill="#fff" stroke="#a8908c" stroke-width="6"/><text x="155" y="272" font-size="17" font-weight="700" fill="#2a5d8f" text-anchor="middle" font-family="sans-serif">4</text><text x="155" y="297" font-size="22" font-weight="700" fill="#1c1c1c" text-anchor="middle">고잔역</text><circle cx="217" cy="258" r="13" fill="#1c1c1c"/><text x="217" y="264" font-size="16" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">1</text><circle cx="209" cy="314" r="13" fill="#1c1c1c"/><text x="209" y="320" font-size="16" font-weight="700" fill="#fff" text-anchor="middle" font-family="sans-serif">2</text><path class="wk" d="M209,328 V399 H425" stroke="#a8332a" stroke-width="5" stroke-dasharray="10 8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text class="lb wk" x="318" y="388" font-size="22" fill="#a8332a" font-weight="600">도보 약 200m</text><path d="M425,358 a10,10 0 0 1 10,-10 H540 a10,10 0 0 1 10,10 V410 a10,10 0 0 1 -10,10 H505 L487,444 L469,420 H435 a10,10 0 0 1 -10,-10Z" fill="#a8332a" stroke="#fff" stroke-width="3"/><text x="487" y="380" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">빌라드지디</text><text x="487" y="406" font-size="23" font-weight="700" fill="#fff" text-anchor="middle">안산</text><text class="lb" x="445" y="236" font-size="21" fill="#6f695f">중앙대로</text><text class="lb" x="171" y="170" font-size="21" fill="#a24441">고려대 안산병원</text><text class="lb" x="414" y="170" font-size="21" fill="#6a655a">안산우체국</text><text class="lb" x="171" y="456" font-size="21" fill="#6a655a">고잔프라자</text><text class="lb" x="383" y="520" font-size="21" fill="#6a655a">푸르지오</text><text class="lb" x="383" y="545" font-size="21" fill="#6a655a">4차아파트</text><text class="lb" x="590" y="472" font-size="21" fill="#6a655a">트윈타워</text><text class="lb" x="772" y="470" font-size="21" fill="#6a655a">골든빌</text><text class="lb" x="772" y="590" font-size="21" fill="#8a6d2f">NC백화점</text><text x="659" y="518" font-size="21" fill="#6f695f" text-anchor="middle"><tspan x="659" dy="0">안</tspan><tspan x="659" dy="27">산</tspan><tspan x="659" dy="27">문</tspan><tspan x="659" dy="27">화</tspan><tspan x="659" dy="27">광</tspan><tspan x="659" dy="27">장</tspan></text><text class="lb" x="812" y="262" font-size="21" fill="#1c1c1c" font-weight="600" style="text-anchor:end">중앙역 ▶</text><g class="pk"><rect x="466" y="498" width="28" height="28" rx="5" fill="#2a5d8f" stroke="#fff" stroke-width="3"/><text x="480" y="519" font-size="20" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">P</text><rect x="520" y="498" width="28" height="28" rx="5" fill="#2a5d8f" stroke="#fff" stroke-width="3"/><text x="534" y="519" font-size="20" fill="#fff" font-weight="700" text-anchor="middle" font-family="sans-serif">P</text><text class="lb" x="480" y="553" font-size="22" fill="#1c1c1c" font-weight="700">화랑</text><text class="lb" x="534" y="553" font-size="22" fill="#1c1c1c" font-weight="700">월드</text><text class="lb" x="507" y="580" font-size="21" fill="#1c1c1c" font-weight="600">주차타워</text><text class="lb" x="507" y="607" font-size="21" fill="#2a5d8f" font-weight="700">2시간 무료</text></g></svg><span class="chip">탭하면 네이버 지도로 이동 ↗</span></a>
   <div id="mapMsg" hidden></div>
   <div class="addr"><b>빌라드지디 안산</b>경기도 안산시 단원구 광덕4로 140 (고잔동 703)<br>gd팰리스타워 7층 그레이스켈리홀<br>Tel. 031-487-8100</div>
+  <p class="note" style="margin:22px 0 8px">길찾기 목적지</p>
+  <div class="row" id="dest" style="margin-bottom:12px">
+    <button class="btn sm fill" data-d="hall">웨딩홀</button>
+    <button class="btn sm" data-d="hwarang">화랑 주차타워</button>
+    <button class="btn sm" data-d="world">월드 주차타워</button>
+  </div>
   <div class="row">
     <a class="btn sm" id="btnNaver" target="_blank" rel="noopener">네이버지도</a>
     <a class="btn sm" id="btnKakaoMap" target="_blank" rel="noopener">카카오맵</a>
     <a class="btn sm" id="btnTmap">티맵</a>
     <button class="btn sm" id="btnAddr">주소 복사</button>
     <a class="btn sm" href="tel:0314878100">전화</a>
-  </div>
-  <div class="how on" id="how-subway" style="margin-top:26px">
-    <h4>🚇 지하철 이용 시</h4>
-    4호선 고잔역(고대안산병원) 2번 출구에서<br>왼쪽 대로변 따라 200미터 전방에 위치
-  </div>
-  <div class="how" id="how-bus" style="margin-top:26px">
-    <h4>🚌 버스 이용 시</h4>
-    98번, 99-1번, 525번<br>고잔역뒤 정류장 하차
-  </div>
-  <div class="how" id="how-car" style="margin-top:26px">
-    <h4>🚗 자가용 이용 시</h4>
-    가까운 IC : 서안산IC, 안산IC<br>
-    · 월드 주차타워 :<br>경기 안산시 단원구 광덕3로 135-18<br>
-    · 화랑 주차타워 :<br>경기 안산시 단원구 광덕서로 106
   </div>
 </section>
 
@@ -673,6 +688,7 @@ document.addEventListener('keydown',e=>{
 /* ---------- 오시는 길 탭 ---------- */
 function showMapTab(t){
   $$('#mapTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  $('#map').dataset.t=t;
   ['subway','bus','car'].forEach(k=>$('#how-'+k).classList.toggle('on',k===t));
 }
 $$('#mapTabs button').forEach(b=>b.onclick=()=>showMapTab(b.dataset.t));
@@ -917,18 +933,28 @@ function kakaoShare(name){
 /* ---------- 시작 ---------- */
 loadPhotos();loadGB();
 
-/* 길찾기 앱 */
+/* 길찾기 앱 (웨딩홀 / 주차타워 목적지 선택) */
 (function(){
-  const q=encodeURIComponent('빌라드지디 안산'), android=/Android/i.test(navigator.userAgent);
-  $('#btnKakaoMap').href='https://map.kakao.com/link/search/'+q;
-  const t=$('#btnTmap');
-  t.href=android?'intent://search?name='+q+'#Intent;scheme=tmap;package=com.skt.tmap.ku;end':'tmap://search?name='+q;
-  t.addEventListener('click',()=>setTimeout(()=>{if(!document.hidden)toast('티맵 앱이 없으면 네이버지도나 카카오맵을 이용해 주세요')},1600));
+  const android=/Android/i.test(navigator.userAgent);
+  const PK={hwarang:'경기 안산시 단원구 광덕서로 106',world:'경기 안산시 단원구 광덕3로 135-18'};
+  const D={hall:{q:'빌라드지디 안산',addr:WEDDING.addr},hwarang:{q:PK.hwarang,addr:PK.hwarang},world:{q:PK.world,addr:PK.world}};
+  let cur='hall';
+  function apply(){
+    const q=encodeURIComponent(D[cur].q), nv='https://map.naver.com/p/search/'+q;
+    $('#btnNaver').href=nv; $('#map').href=nv;
+    $('#btnKakaoMap').href='https://map.kakao.com/link/search/'+q;
+    $('#btnTmap').href=android?'intent://search?name='+q+'#Intent;scheme=tmap;package=com.skt.tmap.ku;end':'tmap://search?name='+q;
+    $('#btnAddr').onclick=()=>copyText(D[cur].addr);
+    $$('#dest button').forEach(b=>b.classList.toggle('fill',b.dataset.d===cur));
+  }
+  $$('#dest button').forEach(b=>b.onclick=()=>{cur=b.dataset.d;apply()});
+  $('#btnTmap').addEventListener('click',()=>setTimeout(()=>{if(!document.hidden)toast('티맵 앱이 없으면 네이버지도나 카카오맵을 이용해 주세요')},1600));
+  apply();
 })();
 
 /* 토스 송금 버튼 */
 (function(){
-  const BANK={'토스뱅크':'토스뱅크','농협은행':'NH농협은행','국민은행':'KB국민은행','우리은행':'우리은행','기업은행':'IBK기업은행' };
+  const BANK={'토스뱅크':'토스뱅크','농협은행':'NH농협은행','국민은행':'KB국민은행','우리은행':'우리은행','기업은행':'IBK기업은행'};
   $$('.ai [data-copy]').forEach(b=>{
     const m=b.dataset.copy.match(/^(\S+)\s+(.+)$/); if(!m||!BANK[m[1]])return;
     const t=el('button','btn sm','토스');
