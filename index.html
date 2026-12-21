@@ -243,7 +243,7 @@ html.lg .wrap section,html.lg .wrap .cover-names,html.lg #dday,html.lg #thanks{z
 section{scroll-margin-top:56px}
 
 /* 메인 손글씨 (왼쪽부터 써지듯 드러남) */
-.handw{text-align:center;margin:-8px 0 8px;font-family:'Great Vibes',cursive;font-size:clamp(36px,11vw,50px);line-height:1.3;word-spacing:.12em;color:var(--ink);white-space:nowrap;pointer-events:none;opacity:0;
+.handw{position:absolute;left:0;right:0;bottom:2.2%;text-align:center;font-family:'Great Vibes',cursive;font-size:clamp(36px,11vw,50px);line-height:1.3;word-spacing:.12em;color:var(--ink);white-space:nowrap;pointer-events:none;opacity:0;
   -webkit-mask-image:linear-gradient(90deg,#000 46%,transparent 54%);mask-image:linear-gradient(90deg,#000 46%,transparent 54%);
   -webkit-mask-size:230% 100%;mask-size:230% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0}
 .handw.go{opacity:1;animation:handIn 3s cubic-bezier(.45,.05,.4,1) .3s both}
@@ -265,9 +265,9 @@ section{scroll-margin-top:56px}
 <div class="cover">
   <img src="images/full/p01.jpg" alt="홍수빈 고수빈">
   <div class="top">SAVE THE DATE<small>2027. 04. 03</small></div>
+  <div class="handw" id="hand" aria-hidden="true">Soobin &amp; Soobeen</div>
 </div>
 <div class="cover-names">
-  <div class="handw" id="hand" aria-hidden="true">Soobin &amp; Soobeen</div>
   <div class="n">홍수빈<i>&amp;</i>고수빈</div>
   <p>2027년 4월 3일 토요일 낮 12시 40분<br>빌라드지디 안산 7층 그레이스켈리홀</p>
 </div>
@@ -1034,7 +1034,7 @@ loadPhotos();loadGB();
 (function(){
   if(!('IntersectionObserver' in window))return;
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var els=[].slice.call(document.querySelectorAll('.wrap section > *, .cover-names > :not(.handw)'));
+  var els=[].slice.call(document.querySelectorAll('.wrap section > *, .cover-names > *'));
   var vh=window.innerHeight;
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('rv-in');io.unobserve(e.target);}});
