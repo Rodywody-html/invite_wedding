@@ -18,7 +18,7 @@
 <meta name="theme-color" content="#f6f1e7">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;600&family=Alex+Brush&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+KR:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
 <style>
 :root{
   --ivory:#f6f1e7; --paper:#fbf8f1; --ink:#1c1c1c; --soft:#5d584f; --gray:#8a8578; --line:#d9d1c0;
@@ -245,7 +245,7 @@ section{scroll-margin-top:56px}
 
 /* ===== A안: 부드러운 클래식 테마 ===== */
 :root{--accent:#8a6f6b;--accent-d:#6f5753;--accent-l:#efe5df;--line:#e3d9c8}
-.wrap .eyebrow{font-family:'Alex Brush',cursive;text-transform:none;letter-spacing:.02em;font-size:30px;line-height:1.2;color:var(--accent);margin:0 0 4px}
+.wrap .eyebrow{font-family:'Great Vibes',cursive;text-transform:none;letter-spacing:.02em;font-size:30px;line-height:1.2;color:var(--accent);margin:0 0 4px}
 h2{font-family:var(--serif);font-weight:400;font-size:21px;letter-spacing:.08em;margin:0 0 10px}
 h2::after{content:'';display:block;width:28px;height:1px;background:var(--accent);opacity:.6;margin:14px auto 0}
 .sub{font-size:13px;color:var(--soft);margin:0 0 30px}
@@ -277,13 +277,13 @@ section{padding:72px 28px}
 .seg input:checked+span{background:var(--accent);border-color:var(--accent)}
 .step{border-color:var(--line);border-radius:10px}
 .person .role{color:var(--accent)}
-.cover-names .n i{font-family:'Alex Brush',cursive;color:var(--accent);font-size:24px}
+.cover-names .n i{font-family:'Great Vibes',cursive;color:var(--accent);font-size:24px}
 #bgm,#fz{border-color:var(--accent);color:var(--accent-d)}
 .chip{background:rgba(111,87,83,.9)}
 .sheet{border-radius:22px 22px 0 0}
 .modal.center .sheet{border-radius:18px}
 /* 메인 손글씨 (왼쪽부터 써지듯 드러남) */
-.handw{position:absolute;left:0;right:0;bottom:2.2%;text-align:center;font-family:'Alex Brush',cursive;font-size:clamp(36px,11vw,50px);line-height:1.3;word-spacing:.12em;color:var(--ink);white-space:nowrap;pointer-events:none;opacity:0;
+.handw{position:absolute;left:0;right:0;bottom:2.2%;text-align:center;font-family:'Great Vibes',cursive;font-size:clamp(43px,13.2vw,60px);line-height:1.3;word-spacing:.12em;color:var(--accent-d);white-space:nowrap;pointer-events:none;opacity:0;
   -webkit-mask-image:linear-gradient(90deg,#000 46%,transparent 54%);mask-image:linear-gradient(90deg,#000 46%,transparent 54%);
   -webkit-mask-size:230% 100%;mask-size:230% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:100% 0;mask-position:100% 0}
 .handw.go{opacity:1;animation:handIn 3.2s cubic-bezier(.45,.05,.4,1) .3s both}
@@ -1067,7 +1067,7 @@ loadPhotos();loadGB();
   function go(){if(started)return;started=true;h.classList.add('go');
     h.addEventListener('animationend',function(){h.classList.add('done');h.classList.remove('go');});}
   if(document.fonts&&document.fonts.load){
-    document.fonts.load('48px "Alex Brush"').then(go,go);setTimeout(go,1500);
+    document.fonts.load('48px "Great Vibes"').then(go,go);setTimeout(go,1500);
   }else go();
 })();
 /* 섹션 등장 효과: 화면에 들어오기 직전부터 부드럽게 나타남 */
