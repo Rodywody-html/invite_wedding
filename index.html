@@ -692,7 +692,7 @@ $$('.acc>button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('on'
 
 /* ---------- 갤러리 ---------- */
 let photos=[]; // {id,type,thumb,full}
-function defaultPhoto(id){return {id,type:'default',thumb:'images/thumb/'+id+'.jpg',full:'images/full/'+id+'.jpg'}}
+function defaultPhoto(id){return {id,type:'default',thumb:'images/thumb/'+id+'.jpg',full:'images/hd/'+id+'.jpg'}}
 function driveUrl(fid,w){return 'https://lh3.googleusercontent.com/d/'+fid+'=w'+w}
 function applyOrder(list,order){
   const idx=new Map((order||[]).map((k,i)=>[k,i]));
@@ -706,7 +706,7 @@ async function loadPhotos(){
   if(!DEMO){try{const r=await apiGet('photos_list');if(r.ok){hidden=r.hidden||[];added=r.added||[];order=r.order||[]}}catch(e){}}
   window.__hidden=hidden;window.__added=added;window.__order=order;
   photos=applyOrder(DEFAULT_PHOTOS.filter(id=>!hidden.includes(id)).map(defaultPhoto)
-    .concat(added.map(a=>({id:a.id,type:'added',thumb:driveUrl(a.fileId,600),full:driveUrl(a.fileId,1400)}))),order);
+    .concat(added.map(a=>({id:a.id,type:'added',thumb:driveUrl(a.fileId,960),full:driveUrl(a.fileId,2400)}))),order);
   renderGallery();
 }
 function renderGallery(){
@@ -895,9 +895,9 @@ async function admGb(box){
   if(!(r.items||[]).length)box.appendChild(el('p','note','방명록이 비어 있어요'));
 }
 async function resizeToDataURL(file){
-  const bmp=await createImageBitmap(file);const sc=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+  const bmp=await createImageBitmap(file);const sc=Math.min(1,2400/Math.max(bmp.width,bmp.height));
   const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);
-  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.85);
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.9);
 }
 function enableDrag(list,onDone){
   list.querySelectorAll('.drag').forEach(hd=>{
