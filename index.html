@@ -342,9 +342,7 @@ footer{font-size:12.5px}
 #menu .big-t{grid-column:1/-1;margin:4px 0 0;text-align:center;font-size:14px;color:var(--soft)}
 #fz{position:static;display:inline-flex;align-items:center;width:auto;height:34px;padding:0 14px;margin-left:6px;border-radius:17px;font-size:14px;background:#fff;letter-spacing:0;backdrop-filter:none;-webkit-backdrop-filter:none}
 #bgm.top{bottom:auto;top:calc(env(safe-area-inset-top) + 12px)}
-#menu.five{grid-template-columns:repeat(6,1fr)}
-#menu.five a{grid-column:span 2}
-#menu.five a:nth-of-type(n+4){grid-column:span 3}
+#menu a[href="#s-photo"]{grid-column:1/-1}
 .mapimg{padding-bottom:0}
 .dinfo span{white-space:pre-line}
 /* 모양·크기 통일 */
@@ -393,10 +391,10 @@ footer,footer .cp{font-size:12px}
   <div class="n">홍수빈<i>&amp;</i>고수빈</div>
   <p>2027년 4월 3일 토요일 낮 12시 40분<br>빌라드지디 안산 7층 그레이스켈리홀</p>
 </div>
-<div class="quick"><a class="btn fill" href="#mapSec">오시는 길</a><a class="btn fill" href="#rsvp">참석 응답</a></div>
+<div class="quick"><a class="btn fill" href="#rsvp">참석 응답</a></div>
 </div>
 <div id="menu" aria-label="청첩장 목차">
-  <a href="#s-greet">인사말</a><a href="#s-day">예식 안내</a><a href="#s-gal">갤러리</a><a href="#s-book">축하 메시지</a><a href="#s-gift">마음 전하기</a><a href="#s-photo">사진·영상</a>
+  <a href="#s-greet">인사말</a><a href="#s-day">예식 안내</a><a href="#s-gal">갤러리</a><a href="#mapSec">오시는 길</a><a href="#s-book">축하 메시지</a><a href="#s-gift">마음 전하기</a><a href="#s-photo">사진·영상</a>
   <p class="big-t">글자가 작으신가요? <button id="fz" aria-label="글자 크게 보기" title="글자 크게 보기">글자 크게</button></p>
 </div>
 
@@ -1174,7 +1172,6 @@ loadPhotos();loadGB();
   if(open)return;
   $('#s-photo').style.display='none';
   $$('a[href="#s-photo"]',$('#idx')).concat($$('a[href="#s-photo"]',$('#menu'))).forEach(a=>a.style.display='none');
-  $('#menu').classList.add('five');
 })();
 
 /* 예식 이후 화면 (미리보기: 주소 끝에 ?after=1) */
