@@ -406,6 +406,8 @@ footer,footer .cp{font-size:12px}
 /* 첫 화면 바로가기: 작고 차분하게 */
 .quick{gap:8px;padding:8px 44px calc(env(safe-area-inset-bottom) + 8px)}
 .quick .btn.fill{padding:6px 0;font-size:15px;font-weight:400;border-color:#e2d5cd}
+/* 화면이 짧은 폰(아이폰 SE 등): 버튼이 손글씨를 덮지 않게 제자리에 */
+@media (max-width:480px) and (min-aspect-ratio:62/100){.quick{position:static}}
 /* 방명록: 메시지창 모양은 그대로, 색만 청첩장에 맞춤 */
 .msgs{background:#fffdf8}
 .msgs .hd,.gbar{background:var(--ivory);border-color:var(--line)}
