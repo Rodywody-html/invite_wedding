@@ -13,7 +13,7 @@ function doGet(e) {
   try {
     const a = (e.parameter || {}).action;
     if (a === 'guestbook_list') return out({ ok: true, items: guestbookList() });
-    if (a === 'photos_list') return out({ ok: true, added: photosList(), hidden: hiddenList() });
+    if (a === 'photos_list') return out({ ok: true, added: photosList(), hidden: hiddenList(), order: getOrder() });
     return out({ ok: true, msg: 'wedding api' });
   } catch (err) {
     return out({ ok: false, error: String(err) });
@@ -35,6 +35,7 @@ function doPost(e) {
       case 'guestbook_delete': requireAdmin(b); return out(deleteRowById('Guestbook', b.id));
       case 'photo_add': requireAdmin(b); return out(photoAdd(b));
       case 'photo_remove': requireAdmin(b); return out(photoRemove(b));
+      case 'photo_order': requireAdmin(b); return out(setOrder(b));
       case 'default_hide': requireAdmin(b); return out(defaultSetHidden(b.key, true));
       case 'default_show': requireAdmin(b); return out(defaultSetHidden(b.key, false));
       default: return out({ ok: false, error: 'unknown action' });
@@ -170,5 +171,18 @@ function defaultSetHidden(key, hide) {
   for (let i = 1; i < v.length; i++) if (v[i][0] === key) row = i + 1;
   if (hide && row < 0) sh.appendRow([key]);
   if (!hide && row > 0) sh.deleteRow(row);
+  return { ok: true };
+}
+
+/* 사진 순서 (기본 사진 id: p01~, 추가 사진 id: 시트 id) */
+function getOrder() {
+  try { return JSON.parse(PropertiesService.getScriptProperties().getProperty('PHOTO_ORDER') || '[]'); }
+  catch (e) { return []; }
+}
+function setOrder(b) {
+  const o = b.order;
+  if (!Array.isArray(o) || o.length > 150) return { ok: false, error: 'invalid order' };
+  const clean = o.filter(k => typeof k === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(k));
+  PropertiesService.getScriptProperties().setProperty('PHOTO_ORDER', JSON.stringify(clean));
   return { ok: true };
 }
