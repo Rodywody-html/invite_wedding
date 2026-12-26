@@ -17,6 +17,7 @@
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="800">
 <meta name="theme-color" content="#f6f1e7">
+<meta name="color-scheme" content="only light">
 <script>
 /* 열거나 새로고침하면 항상 맨 위 사진부터. 지도 앱 등에 다녀와 뒤로 온 경우만 보던 자리 유지 */
 (function(){
@@ -46,7 +47,7 @@
   --blue:#8a6f6b;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;color-scheme:only light}
 body{margin:0;background:#e9e3d6;color:var(--ink);font-family:var(--serif);font-weight:300;line-height:1.85;-webkit-text-size-adjust:100%}
 .wrap{max-width:480px;margin:0 auto;background:var(--ivory);min-height:100vh;overflow:hidden;overflow:clip;box-shadow:0 0 40px rgba(0,0,0,.08)}
 img{display:block;max-width:100%}
@@ -486,7 +487,7 @@ footer,footer .cp{font-size:12px}
 <section class="gal" id="s-gal">
   <p class="eyebrow">Gallery</p>
   <h2>우리가 함께 한 모든 순간</h2>
-  <p class="sub"><span class="nb">사진을 누르면 크게 볼 수 있어요 ·</span> <span class="nb">옆으로 밀어서 넘겨보세요</span></p>
+  <p class="sub">사진을 누르면 크게 볼 수 있어요.<br>옆으로 밀어서 넘겨보세요.</p>
   <div class="slider" id="slider"></div>
   <div class="prog"><i id="prog"></i></div>
   <div class="grid" id="grid"></div>
@@ -1215,7 +1216,8 @@ loadPhotos();loadGB();
   var nav=document.getElementById('idx');
   if(!nav||!('IntersectionObserver' in window))return;
   var menu=document.getElementById('menu');
-  new IntersectionObserver(function(es){var e=es[0];var on=!e.isIntersecting&&e.boundingClientRect.top<0;nav.classList.toggle('show',on);document.getElementById('bgm').classList.toggle('top',!on);}).observe(menu);
+  function bar(){var on=menu.getBoundingClientRect().bottom<0;nav.classList.toggle('show',on);document.getElementById('bgm').classList.toggle('top',!on);}
+  addEventListener('scroll',bar,{passive:true});addEventListener('resize',bar);bar();
   var links=[].slice.call(nav.querySelectorAll('a')),map={};
   links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
   var io=new IntersectionObserver(function(es){
