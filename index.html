@@ -17,6 +17,21 @@
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="800">
 <meta name="theme-color" content="#f6f1e7">
+<script>
+/* 열거나 새로고침하면 항상 맨 위 사진부터. 지도 앱 등에 다녀와 뒤로 온 경우만 보던 자리 유지 */
+(function(){
+  var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
+  if(n&&n.type==='back_forward')return;
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
+  if(location.hash&&location.hash!=='#admin')history.replaceState(null,'',location.pathname+location.search);
+  var used=false;['touchstart','wheel','keydown','mousedown'].forEach(function(k){addEventListener(k,function(){used=true},{passive:true,once:true})});
+  function top(){if(!used)scrollTo({top:0,left:0,behavior:'instant'})}
+  document.addEventListener('DOMContentLoaded',top);
+  addEventListener('load',function(){top();setTimeout(top,150)});
+  addEventListener('pagehide',function(){if('scrollRestoration' in history)history.scrollRestoration='auto'});
+  addEventListener('pageshow',function(e){if(e.persisted&&'scrollRestoration' in history)history.scrollRestoration='manual'});
+})();
+</script>
 <link rel="icon" type="image/png" href="images/icon.png">
 <link rel="apple-touch-icon" href="images/icon.png">
 <meta name="apple-mobile-web-app-title" content="수빈♥수빈 결혼식">
@@ -1105,6 +1120,13 @@ $('#shKakao').onclick=()=>{
   try{if(!window.Kakao)throw 0;kakaoShare('')}catch(e){copyText(inviteLink('')).then(()=>toast('링크를 복사했어요. 카카오톡에 붙여 넣어 주세요'))}
 };
 $('#shLink').onclick=()=>copyText(inviteLink(''));
+
+/* 목차 이동: 주소에 #위치를 남기지 않아 다음에 열 때 맨 위부터 보임 */
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a)return;
+  const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
+  e.preventDefault();t.scrollIntoView();
+});
 
 /* 뒤로가기: 사진·팝업이 열려 있으면 청첩장을 나가지 않고 그것만 닫기 */
 (function(){
