@@ -420,6 +420,28 @@ footer,footer .cp{font-size:12px}
 #gbList{height:auto;min-height:150px;max-height:340px}
 #mContact h3,.modal .eyebrow{font-family:'Great Vibes',cursive;font-size:32px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--accent);line-height:1.3}
 .ct{font-size:16px}.ct small{font-size:13.5px}
+/* 화면 전환을 잇는 짧은 움직임 */
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes sheetUp{from{transform:translateY(48px);opacity:0}to{transform:none;opacity:1}}
+@keyframes popIn{from{transform:scale(.95);opacity:0}to{transform:none;opacity:1}}
+@keyframes heartPop{0%{transform:scale(.4);opacity:0}55%{transform:scale(1.18);opacity:1}100%{transform:scale(1)}}
+@keyframes heartDraw{to{stroke-dashoffset:0}}
+.cal td.on span{position:relative}
+.cal td.on span.draw{background-image:none}
+.hrt{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.hrt path{fill:none;stroke:#e0555a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1.2;stroke-dashoffset:1.1}
+.draw.go .hrt path{animation:heartDraw 1.1s ease-in-out .45s forwards}
+.okh{line-height:0;margin-bottom:14px}
+@media (prefers-reduced-motion:no-preference){
+  .modal.on{animation:fadeIn .2s ease-out}
+  .modal.on .sheet{animation:sheetUp .28s cubic-bezier(.2,.8,.3,1)}
+  .modal.center.on .sheet{animation:popIn .24s ease-out}
+  #lb.on{animation:fadeIn .2s ease-out}
+  #lb.on #lbTrack{animation:popIn .26s ease-out}
+  .how.on,.mapimg img{animation:fadeIn .28s ease-out}
+  .dseg button,.seg span,.tabs button{transition:background-color .2s,color .2s,border-color .2s}
+  .okh svg{animation:heartPop .55s cubic-bezier(.3,.8,.4,1) both}
+}
 </style>
 </head>
 <body>
@@ -806,7 +828,22 @@ tick();setInterval(tick,60000);
 })();
 
 /* 계좌 아코디언 */
-$$('.acc>button').forEach(b=>b.onclick=()=>b.parentElement.classList.toggle('on'));
+/* 부드럽게 펼치고 접기 (움직임 줄이기 설정이면 즉시) */
+const calm=()=>!Element.prototype.animate||matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fold(e,open,show,hide){
+  if(e._an){e._an.onfinish=null;e._an.cancel();e._an=null}
+  if(open)show();
+  if(calm()){if(!open)hide();return}
+  const c=getComputedStyle(e),big={height:e.offsetHeight+'px',opacity:1,paddingTop:c.paddingTop,paddingBottom:c.paddingBottom},zero={height:'0px',opacity:0,paddingTop:'0px',paddingBottom:'0px'};
+  e.style.overflow='hidden';
+  const a=e._an=e.animate(open?[zero,big]:[big,zero],{duration:260,easing:'cubic-bezier(.3,.7,.3,1)'});
+  a.onfinish=()=>{e._an=null;e.style.overflow='';if(!open)hide()};
+}
+$$('.acc>button').forEach(b=>b.onclick=()=>{
+  const c=b.parentElement,d=$('.body',c),open=!c.classList.contains('on')||c.dataset.closing==='1';
+  c.dataset.closing=open?'':'1';b.setAttribute('aria-expanded',open);
+  fold(d,open,()=>c.classList.add('on'),()=>{c.classList.remove('on');c.dataset.closing=''});
+});
 
 /* ---------- 갤러리 ---------- */
 let photos=[]; // {id,type,thumb,full}
@@ -914,15 +951,17 @@ $$('#mapTabs button').forEach(b=>b.onclick=()=>showMapTab(b.dataset.t));
 let cnt=1;
 $('#cMinus').onclick=()=>{cnt=Math.max(1,cnt-1);$('#cOut').textContent=cnt};
 $('#cPlus').onclick=()=>{cnt=Math.min(10,cnt+1);$('#cOut').textContent=cnt};
-$$('input[name=attend]').forEach(r=>r.onchange=()=>{$('#attendOnly').style.display=$('input[name=attend]:checked')?.value==='참석'?'block':'none'});
+$$('input[name=attend]').forEach(r=>r.onchange=()=>{const e=$('#attendOnly'),y=$('input[name=attend]:checked')?.value==='참석',now=e.style.display==='block';if(y!==now||e._an)fold(e,y,()=>{e.style.display='block'},()=>{e.style.display='none'})});
 (function(){
   const closed=Date.now()>new Date('2027-04-03T23:59:59+09:00').getTime();
   if(closed){$('#rsvpForm').style.display='none';$('#rOk').style.display='block';$('#rOk').textContent='참석 응답이 마감되었습니다.'}
 })();
 function rsvpDone(attend,again){
+  const HEART='M16 27.5C7 21.2 2.5 16.3 2.5 10.6 2.5 6.6 5.6 3.5 9.5 3.5c2.7 0 5 1.5 6.5 3.9 1.5-2.4 3.8-3.9 6.5-3.9 3.9 0 7 3.1 7 7.1 0 5.7-4.5 10.6-13.5 16.9z';
   const o=$('#rOk');o.innerHTML='';
   const add=t=>{o.append(document.createTextNode(t),el('br'))};
   if(again)add('이미 응답을 보내 주셨어요.');
+  else{const h=el('div','okh');h.setAttribute('aria-hidden','true');h.innerHTML='<svg viewBox="0 0 32 30" width="44" height="41"><path d="'+HEART+'" fill="#e0555a"/></svg>';o.appendChild(h)}
   if(attend==='참석'){add('소중한 응답 감사합니다.');add('그날 뵙겠습니다 🤍')}
   else{add('소식 전해 주셔서 감사합니다.');add('축하해 주시는 마음');add('소중히 간직하겠습니다 🤍')}
   const b=el('button','btn sm','다시 작성하기');b.type='button';b.style.marginTop='18px';
@@ -1222,7 +1261,7 @@ loadPhotos();loadGB();
     $('#btnAddr').onclick=()=>copyText(D[cur].addr);
     $$('#dest button').forEach(b=>{const on=b.dataset.d===cur;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   }
-  $$('#dest button').forEach(b=>b.onclick=()=>{cur=b.dataset.d;apply()});
+  $$('#dest button').forEach(b=>b.onclick=()=>{if(cur===b.dataset.d)return;cur=b.dataset.d;apply();if(!calm())[$('.dinfo'),$('#dGo')].forEach(e=>e.animate([{opacity:0,transform:'translateY(4px)'},{opacity:1,transform:'none'}],{duration:280,easing:'ease-out'}))});
   $('#btnTmap').addEventListener('click',()=>setTimeout(()=>{if(!document.hidden)toast('티맵 앱이 없으면 네이버지도나 카카오맵을 이용해 주세요')},1600));
   apply();
 })();
@@ -1300,6 +1339,14 @@ loadPhotos();loadGB();
   if(document.fonts&&document.fonts.load){
     document.fonts.load('48px "Great Vibes"').then(go,go);setTimeout(go,1500);
   }else go();
+})();
+/* 달력 하트 그리기 */
+(function(){
+  var c=document.querySelector('.cal'),d=c&&c.querySelector('td.on span');
+  if(!d||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  d.insertAdjacentHTML('beforeend','<svg class="hrt" viewBox="0 0 32 30" aria-hidden="true"><path pathLength="1" d="M16 27.5C7 21.2 2.5 16.3 2.5 10.6 2.5 6.6 5.6 3.5 9.5 3.5c2.7 0 5 1.5 6.5 3.9 1.5-2.4 3.8-3.9 6.5-3.9 3.9 0 7 3.1 7 7.1 0 5.7-4.5 10.6-13.5 16.9z"/></svg>');
+  d.classList.add('draw');
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();d.classList.add('go')}},{threshold:.6});io.observe(c.querySelector('td.on'));
 })();
 /* 섹션 등장 효과: 화면에 들어오기 직전부터 부드럽게 나타남 */
 (function(){
