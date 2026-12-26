@@ -363,6 +363,7 @@ footer{font-size:12.5px}
 #menu.five a:nth-of-type(n+4){grid-column:span 3}
 .mapimg{padding-bottom:0}
 .dinfo span{white-space:pre-line}
+.nav2 .row{display:grid;grid-template-columns:1fr 1fr}
 /* 모양·크기 통일 */
 .btn,.btn.sm,#idx a,#menu a,.mapimg .chip,#fz{border-radius:12px}
 .quick .btn.fill{background:var(--accent-l);border:1px solid #d8c6bf;color:var(--accent-d);font-weight:600}
@@ -409,10 +410,10 @@ footer,footer .cp{font-size:12px}
   <div class="n">홍수빈<i>&amp;</i>고수빈</div>
   <p>2027년 4월 3일 토요일 낮 12시 40분<br>빌라드지디 안산 7층 그레이스켈리홀</p>
 </div>
-<div class="quick"><a class="btn fill" href="#mapSec">오시는 길</a><a class="btn fill" href="#rsvp">참석 응답</a></div>
+<div class="quick"><a class="btn fill" href="#mapSec">오시는 길</a><a class="btn fill" href="#rsvp">참석 여부</a></div>
 </div>
 <div id="menu" aria-label="청첩장 목차">
-  <a href="#s-greet">인사말</a><a href="#s-day">예식 안내</a><a href="#s-gal">갤러리</a><a href="#s-book">축하 메시지</a><a href="#s-gift">마음 전하기</a><a href="#s-photo">사진·영상</a>
+  <a href="#s-greet">인사말</a><a href="#s-day">예식 안내</a><a href="#s-gal">갤러리</a><a href="#s-book">축하 메시지</a><a href="#s-gift">마음 전하실 곳</a><a href="#s-photo">사진·영상</a>
   <p class="big-t">글자가 작으신가요? <button id="fz" aria-label="글자 크게 보기" title="글자 크게 보기">글자 크게</button></p>
 </div>
 
@@ -473,7 +474,7 @@ footer,footer .cp{font-size:12px}
   <p>빌라드지디 안산 7층 그레이스켈리홀</p>
   <div class="row" style="margin-top:24px">
     <a class="btn sm" id="btnGcal" target="_blank" rel="noopener">구글 캘린더에 저장</a>
-    <button class="btn sm" id="btnIcs">아이폰/기타 캘린더(.ics)</button>
+    <button class="btn sm" id="btnIcs">다른 캘린더에 저장</button>
   </div>
   <ul class="notice">
     <li><b>식사</b><span>4층 대연회장 뷔페<small>예식 30분 전(낮 12시 10분)부터</small></span></li>
@@ -754,6 +755,7 @@ tick();setInterval(tick,60000);
   $('#btnGcal').href=(isAndroid&&isKakao)?'kakaotalk://web/openExternal?url='+encodeURIComponent(gcal):gcal;
   // 안드로이드는 .ics 파일 적용이 잘 안 되므로 구글 캘린더 버튼만 보여줌
   if(isAndroid){$('#btnIcs').style.display='none';$('#btnGcal').textContent='캘린더에 저장';}
+  else if(/iPhone|iPad|iPod/i.test(navigator.userAgent)){const b=$('#btnIcs');b.textContent='아이폰 캘린더에 저장';b.parentNode.insertBefore(b,$('#btnGcal'));}
   $('#btnIcs').onclick=()=>{
     const esc=t=>String(t).replace(/\\/g,'\\\\').replace(/,/g,'\\,').replace(/;/g,'\\;');
     const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//wedding//KR','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:wedding-20270403@invite','DTSTAMP:20260101T000000Z','DTSTART:'+s,'DTEND:'+e,'SUMMARY:'+esc(WEDDING.title),'LOCATION:'+esc(WEDDING.place+' '+WEDDING.addr),'STATUS:CONFIRMED','END:VEVENT','END:VCALENDAR',''].join('\r\n');
@@ -801,40 +803,70 @@ async function loadPhotos(){
     .concat(added.map(a=>({id:a.id,type:'added',thumb:driveUrl(a.fileId,960),full:driveUrl(a.fileId,2400)}))),order);
   renderGallery();
 }
+let slPad=0,slIdx=0,slTouch=false,slTimer;
 function renderGallery(){
   const sl=$('#slider'),gr=$('#grid');sl.innerHTML='';gr.innerHTML='';
-  photos.forEach((p,i)=>{
-    const s=el('div','slide');const im=el('img');im.src=p.thumb;im.alt='웨딩 사진 '+(i+1);im.loading=i<3?'eager':'lazy';im.decoding='async';
+  const n=photos.length,mk=(i,clone)=>{
+    const p=photos[i],s=el('div','slide'),im=el('img');im.src=p.thumb;im.alt=clone?'':'웨딩 사진 '+(i+1);im.loading=(clone||i<3)?'eager':'lazy';im.decoding='async';
+    if(clone)s.setAttribute('aria-hidden','true');
     s.appendChild(im);s.onclick=()=>openLB(i);sl.appendChild(s);
+  };
+  const loop=n>2;slPad=loop?2:0;
+  if(loop){mk(n-2,true);mk(n-1,true)}
+  photos.forEach((p,i)=>{
+    mk(i,false);
     const g=el('img');g.src=p.thumb;g.loading='lazy';g.alt='';g.onclick=()=>openLB(i);gr.appendChild(g);
   });
-  updateProg();
+  if(loop){mk(0,true);mk(1,true)}
+  slIdx=Math.min(slIdx,Math.max(0,n-1));slGo(slIdx+slPad);updateProg();
 }
+/* 갤러리 순환: 양 끝에 복사본을 두고, 멈추면 진짜 사진 자리로 옮김 */
+function slLeft(k){const sl=$('#slider'),c=sl.children[k];return c?c.offsetLeft-sl.offsetLeft-(sl.clientWidth-c.offsetWidth)/2:0}
+function slGo(k){$('#slider').scrollTo({left:slLeft(k),behavior:'instant'})}
+function slPos(){const sl=$('#slider');if(sl.children.length<2)return 0;const w=sl.children[1].offsetLeft-sl.children[0].offsetLeft;return w?Math.round((sl.scrollLeft-slLeft(0))/w):slPad+slIdx}
 function updateProg(){
-  const sl=$('#slider'),n=photos.length||1,max=sl.scrollWidth-sl.clientWidth;
-  const ratio=max>0?sl.scrollLeft/max:0,w=100/n;
-  $('#prog').style.width=w+'%';$('#prog').style.left=(ratio*(100-w))+'%';
+  const n=photos.length||1,w=100/n;
+  if(photos.length)slIdx=((slPos()-slPad)%n+n)%n;
+  $('#prog').style.width=w+'%';$('#prog').style.left=(slIdx*w)+'%';
 }
-$('#slider').addEventListener('scroll',updateProg,{passive:true});
+function slSettle(){
+  clearTimeout(slTimer);
+  slTimer=setTimeout(()=>{if(slTouch||!slPad)return;const k=slPos();if(k<slPad||k>=slPad+photos.length)slGo(slIdx+slPad)},140);
+}
+$('#slider').addEventListener('scroll',()=>{updateProg();slSettle()},{passive:true});
+$('#slider').addEventListener('touchstart',()=>{slTouch=true},{passive:true});
+['touchend','touchcancel'].forEach(k=>$('#slider').addEventListener(k,()=>{slTouch=false;slSettle()},{passive:true}));
+addEventListener('resize',()=>slGo(slIdx+slPad));
 $('#btnGrid').onclick=function(){const g=$('#grid');g.classList.toggle('on');this.textContent=g.classList.contains('on')?'접기':'사진 모두 보기'};
 
-let lbIdx=0;
-function lbLoad(i){
-  const sl=$$('.lbs',$('#lbTrack'));
-  [i-1,i,i+1].forEach(k=>{const s=sl[k];if(s){const im=s.firstChild;if(!im.src)im.src=im.dataset.src}});
+let lbIdx=0,lbPad=0,lbTouch=false,lbTimer;
+function lbLoad(k){
+  const sl=$$('.lbs',$('#lbTrack')),n=photos.length,put=x=>{const s=sl[x];if(s){const im=s.firstChild;if(!im.src)im.src=im.dataset.src}};
+  [k-1,k,k+1].forEach(put);
+  if(lbPad){if(k>=n)[1,2].forEach(put);if(k<=1)[n-1,n].forEach(put)}
 }
+function lbGo(k){const tr=$('#lbTrack');tr.style.scrollBehavior='auto';tr.scrollLeft=k*tr.clientWidth}
 function openLB(i){
-  const tr=$('#lbTrack');tr.innerHTML='';
-  photos.forEach(p=>{const s=el('div','lbs'),im=el('img');im.dataset.src=p.full;im.alt='';s.appendChild(im);tr.appendChild(s)});
+  const tr=$('#lbTrack'),n=photos.length;tr.innerHTML='';lbPad=n>1?1:0;
+  (lbPad?[photos[n-1],...photos,photos[0]]:photos).forEach(p=>{const s=el('div','lbs'),im=el('img');im.dataset.src=p.full;im.alt='';s.appendChild(im);tr.appendChild(s)});
   $('#lb').classList.add('on');document.body.style.overflow='hidden';
-  tr.style.scrollBehavior='auto';tr.scrollLeft=i*tr.clientWidth;lbIdx=i;lbLoad(i);lbCount();
+  lbIdx=i;lbGo(i+lbPad);lbLoad(i+lbPad);lbCount();
 }
 function lbCount(){$('#lbCount').textContent=(lbIdx+1)+' / '+photos.length}
 function closeLB(){$('#lb').classList.remove('on');document.body.style.overflow=''}
+function lbPos(){const tr=$('#lbTrack');return tr.clientWidth?Math.round(tr.scrollLeft/tr.clientWidth):lbIdx+lbPad}
+function lbSettle(){
+  clearTimeout(lbTimer);
+  lbTimer=setTimeout(()=>{if(lbTouch||!lbPad)return;const k=lbPos();if(k<1||k>photos.length)lbGo(lbIdx+lbPad)},140);
+}
 $('#lbTrack').addEventListener('scroll',()=>{
-  const tr=$('#lbTrack'),i=Math.round(tr.scrollLeft/tr.clientWidth);
-  if(i!==lbIdx){lbIdx=i;lbLoad(i);lbCount()}
+  const k=lbPos(),n=photos.length,i=((k-lbPad)%n+n)%n;
+  if(i!==lbIdx){lbIdx=i;lbLoad(k);lbCount()}
+  lbSettle();
 },{passive:true});
+$('#lbTrack').addEventListener('touchstart',()=>{lbTouch=true},{passive:true});
+['touchend','touchcancel'].forEach(k=>$('#lbTrack').addEventListener(k,e=>{lbTouch=e.touches&&e.touches.length>0;lbSettle()},{passive:true}));
+addEventListener('resize',()=>{if($('#lb').classList.contains('on'))lbGo(lbIdx+lbPad)});
 $('#lbClose').onclick=closeLB;
 document.addEventListener('keydown',e=>{
   if(!$('#lb').classList.contains('on'))return;
