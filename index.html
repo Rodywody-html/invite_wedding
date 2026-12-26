@@ -394,6 +394,25 @@ footer,footer .cp{font-size:12px}
   .handw,.handw.go{opacity:1;animation:none;-webkit-mask-image:none;mask-image:none}
   .rv{opacity:1;transform:none;transition:none}
 }
+/* 목차: 글자만 */
+#menu{gap:0;padding:2px 10px 16px}
+#menu.five{padding:2px 24px 16px}
+#menu a{background:none;border:0;border-radius:0;padding:10px 0;color:var(--soft);position:relative}
+#menu a+a::before{content:'';position:absolute;left:0;top:50%;height:12px;margin-top:-6px;border-left:1px solid #d3c6b8}
+#menu a:nth-of-type(4)::before{display:none}
+/* 첫 화면 바로가기: 작고 차분하게 */
+.quick{gap:8px;padding:8px 44px calc(env(safe-area-inset-bottom) + 8px)}
+.quick .btn.fill{padding:6px 0;font-size:15px;font-weight:400;border-color:#e2d5cd}
+/* 방명록: 메시지창 모양은 그대로, 색만 청첩장에 맞춤 */
+.msgs{background:#fffdf8}
+.msgs .hd,.gbar{background:var(--ivory);border-color:var(--line)}
+.msgs .av{background:var(--accent)}
+.msgs .hd small{color:var(--accent-d)}
+#gbList{background:#fffdf8}
+.bub{word-break:keep-all;overflow-wrap:anywhere}
+.bub.them{background:var(--accent-l);color:#3b3431}
+.gbar input,.gbar textarea{border-color:var(--line)}
+.gname,.gtime,.gempty{color:#6b665a}
 </style>
 </head>
 <body>
