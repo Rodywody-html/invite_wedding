@@ -851,6 +851,20 @@ $$('.acc>button').forEach(b=>b.onclick=()=>{
 });
 
 /* ---------- 갤러리 ---------- */
+/* 컨셉별 사진 순서. 관리자 화면에서 순서를 바꿔 저장하면 그 순서가 우선 */
+const ORDER_MARK='concept-v1';
+const CONCEPT_ORDER=[
+  // 화이트 수트 · 새틴 드레스 (9장)
+  '969b5d7b-ef9c-45f9-aa26-f8cb865d2c72','0838c102-7d02-4ccc-b717-a0253b3e6e9b','e9f2b8c3-0de8-4590-9836-aa1f060d33d3','794964a3-e64e-4b94-8d43-4a673eb9c393','850efddb-dfb4-49a4-9666-7ff454a2997f','2d8cd3a6-c43e-4f31-a717-9ac47e123eca','5cb4fdd8-86f2-4838-8fa9-0c44349aaa60','107137bc-6b43-485e-ada8-51e418a18024','b30929b3-4adc-4954-8d3a-4cbb35a12fc2',
+  // 데님 셔츠 (1장)
+  'a3984e99-11eb-43db-bf49-b08bced54098',
+  // 턱시도 · 레이스 드레스 (11장)
+  'bb76591f-bc15-464b-8b6a-b86a52e8b78a','dd5b06d8-0567-4738-bbc4-7024ee961962','1bd21c25-76b7-4452-9ee2-2fe7e7328311','5297ff18-1391-4bfc-bf87-6aca5f18670c','351c6ad3-fab3-4e08-96a0-8d56eca570ce','ffdbf430-1c33-4487-878a-f531930e221d','7f08d461-e80e-4fc4-bf3e-0e0df7648bc0','134c5d9c-e304-459e-ba6d-a00143bc9e1c','9c9d58e1-5948-460d-aae2-bd83679c64ee','b81b166f-e75a-4b9c-a0bb-61f48c2f4c0b','42b03a09-af20-4648-9d62-8bd3e6cd6c05',
+  // 레드 드레스 · 블랙 수트 (8장)
+  'ce52eb27-a465-458b-8b10-603f967dcb06','f2612cdc-a47b-4660-90e4-2eb1c8a95449','d319b27f-b56d-4515-866e-a010a55b987d','d22b80ed-7282-4fbc-b735-5be943103909','62f1264a-f935-489d-9928-0e03b3ac1528','bac336f8-a53f-4c9a-81ce-298cd25e4f1a','78e5b257-0364-4daf-b576-ead00cfdf5c1','d83ca525-87ed-42c1-9a24-aaf9ddbf9d90',
+  // 스트라이프 수트 · 베일 (8장)
+  '65b7fe70-01a7-4f54-ad37-3d5913f85883','fc2b939b-1f96-4dd4-92cc-57b78abad543','de1a32ef-ae10-4c0b-8a8e-aa230308a248','fe931608-96c8-4bea-b8f6-b8c1e51a1745','e5e8b2af-729f-4f51-bfe6-29d92f879607','ab028f01-c75e-471f-8ece-b2c9aa7c5721','a73faff5-e97d-49fc-8e2e-2989d65e4a90','e1588818-6727-4372-898d-7fe975fc9f36',
+];
 let photos=[]; // {id,type,thumb,full}
 function defaultPhoto(id){return {id,type:'default',thumb:'images/thumb/'+id+'.jpg',full:'images/hd/'+id+'.jpg'}}
 function driveUrl(fid,w){return 'https://lh3.googleusercontent.com/d/'+fid+'=w'+w}
@@ -866,6 +880,7 @@ async function loadPhotos(){
   const early=setTimeout(()=>{photos=DEFAULT_PHOTOS.map(defaultPhoto);renderGallery()},1200);
   if(!DEMO){try{const r=await apiGet('photos_list');if(r.ok){hidden=r.hidden||[];added=r.added||[];order=r.order||[]}}catch(e){}}
   clearTimeout(early);
+  if(!order.includes(ORDER_MARK))order=CONCEPT_ORDER;
   window.__hidden=hidden;window.__added=added;window.__order=order;
   photos=applyOrder(DEFAULT_PHOTOS.filter(id=>!hidden.includes(id)).map(defaultPhoto)
     .concat(added.map(a=>({id:a.id,type:'added',thumb:driveUrl(a.fileId,960),full:driveUrl(a.fileId,2400)}))),order);
@@ -1158,7 +1173,7 @@ async function admPhoto(box){
   const renum=()=>[...list.children].forEach((r,i)=>r.querySelector('.no').textContent=i+1);
   let saving=Promise.resolve();
   const save=()=>{
-    const order=[...list.children].map(r=>r.dataset.id);
+    const order=[...list.children].map(r=>r.dataset.id).concat(ORDER_MARK);
     saving=saving.then(async()=>{
       try{
         const r=await apiPost({action:'photo_order',token:admToken(),order});
