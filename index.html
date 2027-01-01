@@ -692,7 +692,10 @@ footer,footer .cp{font-size:12px}
 <button id="bgm" aria-label="배경음악" title="배경음악">♪</button>
 <button id="admChip">관리자 메뉴</button>
 <div id="toast"></div>
-<audio id="bgmAudio" preload="none"></audio>
+<audio id="bgmAudio" loop preload="none">
+  <source src="audio/bgm.mp3" type="audio/mpeg">
+  <source src="audio/bgm.ogg" type="audio/ogg">
+</audio>
 
 <!-- Lightbox -->
 <div id="lb"><button id="lbClose" aria-label="닫기">×</button><div id="lbCount"></div><div id="lbTrack"></div></div>
@@ -1060,23 +1063,8 @@ $('#gSend').onclick=async()=>{
 /* ---------- BGM ---------- */
 (function(){
   const a=$('#bgmAudio'),b=$('#bgm');let userPaused=false,started=false;
-  // 열 때마다 랜덤으로 한 곡씩, 끝나면 다음 곡 (한 바퀴 다 돌면 다시 섞기, 같은 곡 연속 없음)
-  const TRACKS=[['audio/bgm.mp3','Wedding Waltz'],['audio/our-shared-melody.mp3','Our Shared Melody'],['audio/cherry-blossom-walk.mp3','Cherry Blossom Walk']];
-  let queue=[],cur=null,fails=0;
-  try{cur=localStorage.getItem('bgmLast')}catch(e){}
-  function next(){
-    if(!queue.length){
-      queue=TRACKS.slice();
-      for(let i=queue.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
-      if(queue[0][0]===cur)queue.push(queue.shift());
-    }
-    const t=queue.shift();cur=t[0];a.src=t[0];$('#credit').textContent='BGM : '+t[1]+' · made with Suno';
-    try{localStorage.setItem('bgmLast',cur)}catch(e){}
-  }
-  next();
-  a.addEventListener('ended',()=>{next();a.play().catch(()=>{})});
-  a.addEventListener('playing',()=>{fails=0});
-  a.addEventListener('error',()=>{if(++fails>=TRACKS.length){b.style.display='none';return}next();if(!userPaused)a.play().then(()=>{started=true;sync()}).catch(()=>{})});
+  const lastSrc=a.querySelector('source:last-child');
+  lastSrc.addEventListener('error',()=>{b.style.display='none'});
   function sync(){b.classList.toggle('off',a.paused)}
   b.onclick=()=>{if(a.paused){userPaused=false;a.play().catch(()=>{});}else{userPaused=true;a.pause()}sync()};
   a.addEventListener('play',sync);a.addEventListener('pause',sync);sync();
